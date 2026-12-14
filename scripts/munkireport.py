@@ -120,9 +120,6 @@ def main():
         print('No munkireport fields found; keeping existing cache if any.')
         return
 
-    # Write report to cache
-    if not os.path.exists(cachedir):
-        os.makedirs(cachedir)
     with open(output_plist, 'wb') as fp:
         plistlib.dump(report_list, fp, fmt=plistlib.FMT_XML)
 
