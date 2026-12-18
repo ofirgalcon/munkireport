@@ -14,7 +14,6 @@ import os
 import CoreFoundation
 import subprocess
 
-VERSION = '1.2'
 DEBUG = False
 
 # Path to the default munki install dir
