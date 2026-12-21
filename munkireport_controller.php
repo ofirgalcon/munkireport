@@ -34,7 +34,10 @@ class Munkireport_controller extends Module_controller
     {
         $obj = new View();
 
-$columns = [
+        if (! $this->authorized()) {
+            $obj->view('json', array('msg' => 'Not authorized'));
+        }
+        $columns = [
           'runtype',
           'version',
           'errors',
@@ -62,7 +65,9 @@ $columns = [
     public function get_manifest_stats()
     {
         $obj = new View();
-else {
+        if (! $this->authorized()) {
+            $obj->view('json', array('msg' => array('error' => 'Not authorized')));
+        } else {
           $out = Munkireport_model::selectRaw('count(1) AS count, manifestname')
             ->filter()
             ->groupBy('manifestname')
@@ -82,7 +87,9 @@ else {
     public function get_versions()
     {
         $obj = new View();
-else {
+        if (! $this->authorized()) {
+            $obj->view('json', array('msg' => array('error' => 'Not authorized')));
+        } else {
             // $mrm = new Munkireport_model();
             $out = Munkireport_model::selectRaw('version, count(*) AS count')
               ->filter()
@@ -115,7 +122,9 @@ else {
     public function get_errors($max = 5)
     {
         $out = array();
-else {
+        if (! $this->authorized()) {
+            $out['error'] = 'Not authorized';
+        } else {
             $rows = Munkireport_model::select('error_json')
                 ->where('errors', '>', 0)
                 ->filter()
@@ -129,7 +138,9 @@ else {
     public function get_warnings($max = 5)
     {
         $out = array();
-else {
+        if (! $this->authorized()) {
+            $out['error'] = 'Not authorized';
+        } else {
             $rows = Munkireport_model::select('warning_json')
                 ->where('warnings', '>', 0)
                 ->filter()
@@ -210,7 +221,7 @@ else {
     {
         $obj = new View();
         
-// Custom SQL query with timestamp conversion and sync calculation
+        // Custom SQL query with timestamp conversion and sync calculation
         $sql = "SELECT 
             machine.computer_name,
             reportdata.serial_number,

@@ -1,9 +1,9 @@
 <div class="col-lg-4 col-md-6">
 	<div class="panel panel-default" id="munkireport-warnings-widget">
-		<div class="panel-heading" data-container="body" data-i18n="[title]munkireport.tooltips.warnings">
+		<div class="panel-heading" data-container="body">
 			<div class="panel-title"><i class="fa fa-warning"></i>
 				<span data-i18n="munkireport.warnings"></span>
-				<list-link data-url="/show/listing/munkireport/munki#munkireport.warnings"></list-link>
+				<list-link data-url="/show/listing/munkireport/munki#warnings"></list-link>
 			</div>
 		</div>
 		<div class="list-group scroll-box">
@@ -19,17 +19,15 @@ $(document).on('appUpdate', function(){
 		var scrollBox = $('#munkireport-warnings-widget .scroll-box').empty();
 
 		$.each(data, function(index, obj){
-			if (! obj.warning_json) {
-				return;
-			}
+			warning_json = JSON.parse(obj.warning_json)
 			scrollBox
 				.append($('<a>')
 					.addClass('list-group-item')
-					.attr('href', appUrl + '/show/listing/munkireport/munki#' + mr.listingPhraseHashJsonColumn(obj.warning_json))
+					.attr('href', appUrl + '/show/listing/munkireport/munki#munkireport.warnings')
 					.append($('<span>')
 						.addClass('badge pull-right')
 						.text(obj.count))
-					.append(obj.warning_json)
+					.append(warning_json)
 					)
 		});
 
