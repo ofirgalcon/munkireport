@@ -236,14 +236,6 @@ $(document).on('appReady', function(){
 			order: [[4, 'desc']],
 			columnDefs: [{ targets: '_all', render: $.fn.dataTable.render.text() }],
 			createdRow: function( nRow, aData, iDataIndex ) {
-				// Local app icons (custom.js). Keep dataSet[0] plain text for search/sort.
-				if (typeof mr.appIcon === 'function' && mr.appIconsEnabled()) {
-					var row = data[iDataIndex] || {};
-					$('td:eq(0)', nRow).empty().append(
-						mr.appIcon(row.name, aData[0])
-					);
-				}
-
 				// Make filesize human readable
 				var size=$('td:eq(2)', nRow).text();
 				$('td:eq(2)', nRow).text(fileSize(size * 1024, 0));
